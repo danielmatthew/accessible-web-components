@@ -1,4 +1,4 @@
-import { fixture, html, expect, elementUpdated, nextFrame } from '@open-wc/testing';
+import { fixture, html, expect, elementUpdated } from '@open-wc/testing';
 import '../awc-disclosure.js';
 
 describe('awc-disclosure', () => {
@@ -12,8 +12,10 @@ describe('awc-disclosure', () => {
     const el = await fixture(html` <awc-disclosure></awc-disclosure> `);
 
     expect(el).shadowDom.to.equal(`
-      <button aria-expanded="false" type="button">My button label</button>
-      <slot hidden name="content"></slot>
+      <button aria-controls="content" aria-expanded="false" type="button">My button label</button>
+      <div hidden id="content">
+        <slot name="content"></slot>
+      </div>
     `);
   });
 
@@ -25,17 +27,12 @@ describe('awc-disclosure', () => {
     await expect(el).to.be.accessible();
   });
 
-  it('links the button to its content', async () => {
+  it('links the button to the element that wraps its content', async () => {
     const el = await fixture(markup);
+    const button = el.shadowRoot.querySelector('button');
+    const controlled = el.shadowRoot.getElementById(button.getAttribute('aria-controls'));
 
-    await nextFrame();
-
-    const content = el.querySelector('[slot="content"]');
-
-    expect(content.id).to.not.equal('');
-    expect(el.shadowRoot.querySelector('button').getAttribute('aria-controls')).to.equal(
-      content.id,
-    );
+    expect(controlled.contains(el.querySelector('[slot="content"]').assignedSlot)).to.equal(true);
   });
 
   it('toggles its content when the button is clicked', async () => {

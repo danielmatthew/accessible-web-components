@@ -1,13 +1,10 @@
-import { LitElement, html, css, nothing } from 'lit';
-
-let contentCounter = 0;
+import { LitElement, html, css } from 'lit';
 
 export class DisclosureMenu extends LitElement {
   static get properties() {
     return {
       label: { type: String },
       expanded: { type: Boolean, reflect: true },
-      _contentId: { state: true },
     };
   }
 
@@ -46,27 +43,18 @@ export class DisclosureMenu extends LitElement {
       <button
         type="button"
         aria-expanded="${this.expanded ? 'true' : 'false'}"
-        aria-controls="${this._contentId ?? nothing}"
+        aria-controls="content"
         @click="${this._onClick}"
       >
         ${this.label}
       </button>
-      <slot name="content" ?hidden="${!this.expanded}" @slotchange="${this._onSlotChange}"></slot>
+      <div id="content" ?hidden="${!this.expanded}">
+        <slot name="content"></slot>
+      </div>
     `;
   }
 
   _onClick() {
     this.expanded = !this.expanded;
-  }
-
-  _onSlotChange(event) {
-    const [content] = event.target.assignedElements({ flatten: true });
-
-    if (content && !content.id) {
-      contentCounter += 1;
-      content.id = `awc-disclosure-content-${contentCounter}`;
-    }
-
-    this._contentId = content?.id;
   }
 }

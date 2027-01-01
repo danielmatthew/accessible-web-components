@@ -1,15 +1,24 @@
 # Disclosure
 
-- Two slots
-- One slot for Trigger
-- One slot for content to be displayed
+A button that shows and hides a section of content, following the [disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 
-## Aims
+## Operation
 
-- Toggle should be a button.
-- Toggle should have `aria-haspopup` attribute set to `true`.
-- Should use keyboard model advocated under [ARIA Practices](https://www.w3.org/TR/wai-aria-practices/#menu)
-  -- Space or enter should toggle the menu
-  -- If button has focus, pressing down should open the menu, else moves focus within into the menu.
-  -- When menu is open, up and down controls move focus within the menu.
-  -- Menu can be closed by pressing `Escape`.
+- The button's `aria-expanded` reflects whether the content is showing
+- The button's `aria-controls` points to the element wrapping the content
+- Space/Enter: show or hide the content
+
+## Usage
+
+```js
+import '@accessible-web-components/disclosure/awc-disclosure.js';
+```
+
+```html
+<awc-disclosure label="Delivery details">
+  <p slot="content">Orders arrive within three days.</p>
+</awc-disclosure>
+```
+
+- `label`: the button's text
+- `expanded`: whether the content is showing; add the attribute to show it from the start
