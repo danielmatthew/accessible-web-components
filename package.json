@@ -11,6 +11,8 @@
   "scripts": {
     "prepare": "husky",
     "start": "wds",
+    "docs:start": "eleventy --config=docs/eleventy.config.js --serve",
+    "docs:build": "eleventy --config=docs/eleventy.config.js",
     "test": "wtr",
     "test:watch": "wtr --watch",
     "lint": "eslint . && prettier --check .",
@@ -30,15 +32,19 @@
   },
   "homepage": "https://github.com/danielmatthew/accessible-web-components#readme",
   "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@changesets/cli": "^3.2.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@custom-elements-manifest/analyzer": "^0.11.0",
     "@open-wc/eslint-config": "^13.1.0",
     "@open-wc/testing": "^5.0.0",
     "@web/dev-server": "^1.0.2",
     "@web/test-runner": "^1.0.1",
     "@web/test-runner-commands": "^1.1.1",
     "@web/test-runner-playwright": "^1.0.2",
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.3.0",
     "eslint-plugin-html": "^8.0.0",
@@ -56,5 +62,6 @@
   "engines": {
     "node": ">=26"
   },
-  "type": "module"
+  "type": "module",
+  "customElements": "custom-elements.json"
 }

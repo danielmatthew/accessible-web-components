@@ -1,0 +1,61 @@
+{# A table that can be scrolled with the keyboard when it's wider than the page #}
+{% macro apiTable(element, heading, columns) %}
+{% set id = [element.tagName, heading] | join("-") | slugify %}
+<h4 id="{{ id }}">{{ heading }}</h4>
+<div class="table-scroll" role="region" aria-labelledby="{{ id }}-caption" tabindex="0">
+  <table>
+    <caption id="{{ id }}-caption" class="visually-hidden">{{ element.tagName }} {{ heading | lower }}</caption>
+    <thead>
+      <tr>{% for column in columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {{ caller() }}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{% macro code(value) %}{% if value %}<code>{{ value }}</code>{% else %}<span aria-hidden="true">–</span><span class="visually-hidden">None</span>{% endif %}{% endmacro %}
+
+{# Rows for the parts of the API that only have a name and description #}
+{% macro describedItems(element, heading, items, fallbackName) %}
+{% if items.length %}
+{% call apiTable(element, heading, ["Name", "Description"]) %}
+  {% for item in items %}
+  <tr>
+    <th scope="row">{% if item.name %}<code>{{ item.name }}</code>{% else %}{{ fallbackName }}{% endif %}</th>
+    <td>{{ (item.description or "") | inlineCode | safe }}</td>
+  </tr>
+  {% endfor %}
+{% endcall %}
+{% endif %}
+{% endmacro %}
+
+{% macro elementApi(element) %}
+<section class="api">
+  <h3 id="{{ element.tagName }}"><code>&lt;{{ element.tagName }}&gt;</code></h3>
+  <p>{{ element.description | inlineCode | safe }}</p>
+
+  {% if element.properties.length %}
+  {% call apiTable(element, "Properties", ["Property", "Attribute", "Type", "Default", "Description"]) %}
+    {% for property in element.properties %}
+    <tr>
+      <th scope="row"><code>{{ property.name }}</code></th>
+      <td>{{ code(property.attribute) }}{% if property.reflects %} <span class="note">reflected</span>{% endif %}</td>
+      <td>{{ code(property.type.text) }}</td>
+      <td>{{ code(property.default) }}</td>
+      <td>{{ property.description | inlineCode | safe }}</td>
+    </tr>
+    {% endfor %}
+  {% endcall %}
+  {% else %}
+  <p>This element has no properties.</p>
+  {% endif %}
+
+  {{ describedItems(element, "Slots", element.slots, "Default slot") }}
+  {{ describedItems(element, "Events", element.events) }}
+  {{ describedItems(element, "Methods", element.methods) }}
+  {{ describedItems(element, "CSS parts", element.cssParts) }}
+  {{ describedItems(element, "CSS custom properties", element.cssProperties) }}
+</section>
+{% endmacro %}

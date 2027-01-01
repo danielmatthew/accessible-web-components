@@ -2,6 +2,11 @@ import { LitElement, html, css } from 'lit';
 
 let panelCounter = 0;
 
+/**
+ * The content for the tab directly before it.
+ *
+ * @slot - The panel's content
+ */
 export class AwcPanel extends LitElement {
   static get styles() {
     return css`

@@ -1,0 +1,12 @@
+<button type="button" id="save">Save changes</button>
+<div id="save-result"></div>
+
+<script type="module">
+  const result = document.querySelector('#save-result');
+
+  document.querySelector('#save').addEventListener('click', () => {
+    const alert = document.createElement('awc-alert');
+    alert.message = 'Your changes have been saved.';
+    result.replaceChildren(alert);
+  });
+</script>

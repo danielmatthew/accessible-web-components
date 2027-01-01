@@ -1,2 +1,7 @@
 packages:
   - components/*
+
+# Neither package needs its install script: both ship prebuilt binaries
+allowBuilds:
+  esbuild: false
+  rs-module-lexer: false

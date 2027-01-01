@@ -27,10 +27,24 @@ pnpm install
 pnpm exec playwright install chromium firefox webkit
 
 pnpm start               # serve the demos
+pnpm docs:start          # serve the docs site
 pnpm test                # test every package in all three browsers
 pnpm test --group tabs   # test one package
 pnpm lint
 ```
+
+## Docs site
+
+The [docs site](https://danielmatthew.github.io/accessible-web-components/) is built with [Eleventy](https://www.11ty.dev) from `docs/`, and deployed to GitHub Pages when a change reaches `main`.
+
+Every package in `components/` gets a page, built from files in its own folder:
+
+- `docs/index.md`: the page's `title`, `summary`, ARIA `pattern` link and list of `examples`, followed by any guidance, such as keyboard controls
+- `docs/examples/*.html`: the examples, each shown live and as code. Any `id` has to be unique across the component's examples
+- `docs/examples/styles.css`: optional styles for the examples, also shown on the page
+- `src/`: the API tables, generated from Lit's `static get properties()` and JSDoc comments. Describe slots, events and CSS hooks with `@slot`, `@fires`, `@csspart` and `@cssprop` on the class
+
+To add a component, create `docs/index.md` and its examples, and define its elements in `awc-<component>.js`. The build fails if either file is missing, or if an element or public property has no description.
 
 ## Releasing
 

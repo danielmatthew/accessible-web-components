@@ -1,0 +1,18 @@
+---
+layout: base.njk
+summary: Lit-powered web components covering the widgets in the WAI-ARIA Authoring Practices.
+---
+<h1>Accessible Web Components</h1>
+<p class="lede">Web components for the widgets described by the <a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI-ARIA Authoring Practices</a>, built with <a href="https://lit.dev">Lit</a>.</p>
+
+<p>Each component is its own npm package, handles its ARIA roles, states and keyboard controls, and works in any framework or none.</p>
+
+<h2>Components</h2>
+<ul class="component-list">
+  {%- for item in collections.componentsByTitle %}
+  <li>
+    <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+    <p>{{ item.data.summary }}</p>
+  </li>
+  {%- endfor %}
+</ul>
