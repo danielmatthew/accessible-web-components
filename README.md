@@ -37,5 +37,7 @@ pnpm lint
 Versions and changelogs are managed with [Changesets](https://changesets.dev).
 
 1. Run `pnpm changeset` alongside your change and commit the file it creates.
-2. Run `pnpm run version` to update versions and changelogs, then commit.
-3. Run `pnpm release` to publish, then `git push --follow-tags`.
+2. When your change reaches `main`, the [Release workflow](/.github/workflows/release.yml) opens or updates a "chore: release packages" PR with the new versions and changelogs.
+3. Merge that PR to publish to npm, tag the release and create GitHub releases.
+
+Publishing uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers). A new package has to be published by hand once, then given a trusted publisher on npm that points to `release.yml`.
