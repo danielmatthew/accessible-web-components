@@ -12,7 +12,8 @@ https://v505e.csb.app/
 
 By default, the `tablist` has `aria-orientation="horizontal"` applied.
 
-- `tablist` and the visible `tabpanel` are labelled by the active tab
+- Each `tabpanel` is labelled by its tab
+- Set `label` on `<awc-tabs>` to give the `tablist` an accessible name
 - Focus is applied on active tab element (`tabindex="-1"`)
 - Left: move to previous tab
 - Right: move to next tab
@@ -20,7 +21,7 @@ By default, the `tablist` has `aria-orientation="horizontal"` applied.
 - Home: first
 - End: last
 
-When `aria-orientation="vertical"` is set, the following keyboard controls are also supported:
+When the `vertical` attribute is set on `<awc-tabs>`, the following keyboard controls are also supported:
 
 - Up: move to previous tab
 - Down: move to next tab
@@ -57,7 +58,7 @@ window.customElements.define('awc-panel', AwcPanel);
 ### HTML
 
 ```html
-<awc-tabs>
+<awc-tabs label="Example tabs">
   <awc-tab role="heading" slot="tab" id="my-first-tab">Tab 1</awc-tab>
   <awc-panel role="region" slot="panel" id="my-first-panel">
     <h2>My first tab</h2>

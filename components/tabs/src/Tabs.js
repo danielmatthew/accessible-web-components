@@ -1,4 +1,4 @@
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, css, nothing } from 'lit';
 
 const KEYCODE = {
   DOWN: 40,
@@ -12,6 +12,9 @@ const KEYCODE = {
 export class AwcTabs extends LitElement {
   static get properties() {
     return {
+      label: {
+        type: String,
+      },
       vertical: {
         type: Boolean,
       },
@@ -41,6 +44,11 @@ export class AwcTabs extends LitElement {
         flex-wrap: wrap;
       }
 
+      [role='tablist'] {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
       ::slotted(awc-panel) {
         flex-basis: 100%;
       }
@@ -49,7 +57,13 @@ export class AwcTabs extends LitElement {
 
   render() {
     return html`
-      <slot name="tab"></slot>
+      <div
+        role="tablist"
+        aria-label="${this.label || nothing}"
+        aria-orientation="${this.vertical ? 'vertical' : 'horizontal'}"
+      >
+        <slot name="tab"></slot>
+      </div>
       <slot name="panel"></slot>
     `;
   }
@@ -62,16 +76,6 @@ export class AwcTabs extends LitElement {
 
     this.addEventListener('keydown', this._onKeyDown);
     this.addEventListener('click', this._onClick);
-
-    if (!this.hasAttribute('role')) {
-      this.setAttribute('role', 'tablist');
-    }
-
-    if (this.vertical) {
-      this.setAttribute('aria-orientation', 'vertical');
-    } else {
-      this.setAttribute('aria-orientation', 'horizontal');
-    }
   }
 
   /**
@@ -192,8 +196,6 @@ export class AwcTabs extends LitElement {
     selectedTab.selected = true;
     newPanel.hidden = false;
     selectedTab.focus();
-
-    this.setAttribute('aria-labelledby', selectedTab.id);
   }
 
   _onKeyDown(event) {

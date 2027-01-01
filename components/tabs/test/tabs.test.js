@@ -4,10 +4,12 @@ import { sendKeys } from '@web/test-runner-commands';
 import '../awc-tabs.js';
 
 describe('awc-tabs', () => {
+  const tablist = el => el.shadowRoot.querySelector('[role="tablist"]');
+
   const markup = html`
     <awc-tabs>
-      <awc-tab role="heading" slot="tab"></awc-tab>
-      <awc-panel role="region" slot="panel"></awc-panel>
+      <awc-tab role="heading" slot="tab">Tab</awc-tab>
+      <awc-panel role="region" slot="panel">Panel</awc-panel>
     </awc-tabs>
   `;
 
@@ -17,7 +19,7 @@ describe('awc-tabs', () => {
     await elementUpdated(el);
 
     expect(el).dom.to.equal(`
-      <awc-tabs role="tablist" aria-labelledby="awc-tab-generated-1" aria-orientation="horizontal">
+      <awc-tabs>
         <awc-tab
           aria-controls="awc-panel-generated-1"
           aria-selected="true"
@@ -26,12 +28,14 @@ describe('awc-tabs', () => {
           selected=""
           slot="tab"
           tabindex="0">
+          Tab
         </awc-tab>
         <awc-panel
           aria-labelledby="awc-tab-generated-1"
           id="awc-panel-generated-1"
           role="tabpanel"
           slot="panel">
+          Panel
         </awc-panel>
       </awc-tabs>
     `);
@@ -41,7 +45,9 @@ describe('awc-tabs', () => {
     const el = await fixture(html` <awc-tabs></awc-tabs> `);
 
     expect(el).shadowDom.to.equal(`
-      <slot name="tab"></slot>
+      <div role="tablist" aria-orientation="horizontal">
+        <slot name="tab"></slot>
+      </div>
       <slot name="panel"></slot>
     `);
   });
@@ -51,19 +57,18 @@ describe('awc-tabs', () => {
 
     await elementUpdated(el);
 
-    expect(el).to.be.accessible();
+    await expect(el).to.be.accessible();
+  });
+
+  it('names the tablist from its label', async () => {
+    const el = await fixture(html`<awc-tabs label="Account settings"></awc-tabs>`);
+
+    expect(tablist(el).getAttribute('aria-label')).to.equal('Account settings');
   });
 
   describe('aria-orientation', () => {
     const noOrientationMarkup = html`
       <awc-tabs>
-        <awc-tab role="heading" slot="tab"></awc-tab>
-        <awc-panel role="region" slot="panel"></awc-panel>
-      </awc-tabs>
-    `;
-
-    const horizontalOrientationMarkup = html`
-      <awc-tabs aria-orientation="horizontal">
         <awc-tab role="heading" slot="tab"></awc-tab>
         <awc-panel role="region" slot="panel"></awc-panel>
       </awc-tabs>
@@ -81,15 +86,7 @@ describe('awc-tabs', () => {
 
       await elementUpdated(el);
 
-      expect(el.getAttribute('aria-orientation')).to.equal('horizontal');
-    });
-
-    it('should be horizontal if attribute explicitly applied', async () => {
-      const el = await fixture(horizontalOrientationMarkup);
-
-      await elementUpdated(el);
-
-      expect(el.getAttribute('aria-orientation')).to.equal('horizontal');
+      expect(tablist(el).getAttribute('aria-orientation')).to.equal('horizontal');
     });
 
     it('should report vertical if attribute is applied', async () => {
@@ -97,7 +94,16 @@ describe('awc-tabs', () => {
 
       await elementUpdated(el);
 
-      expect(el.getAttribute('aria-orientation')).to.equal('vertical');
+      expect(tablist(el).getAttribute('aria-orientation')).to.equal('vertical');
+    });
+
+    it('should update when vertical changes', async () => {
+      const el = await fixture(noOrientationMarkup);
+
+      el.vertical = true;
+      await elementUpdated(el);
+
+      expect(tablist(el).getAttribute('aria-orientation')).to.equal('vertical');
     });
   });
 

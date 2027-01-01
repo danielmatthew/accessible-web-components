@@ -22,7 +22,7 @@ describe('awc-disclosure', () => {
 
     await elementUpdated(el);
 
-    expect(el).to.be.accessible();
+    await expect(el).to.be.accessible();
   });
 
   it('links the button to its content', async () => {
