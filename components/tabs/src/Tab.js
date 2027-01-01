@@ -10,7 +10,7 @@ export class AwcTab extends HTMLElement {
     this.setAttribute('role', 'tab');
 
     if (!this.id) {
-      this.id = `awc-tab-generated-${tabCounter += 1}`;
+      this.id = `awc-tab-generated-${(tabCounter += 1)}`;
     }
 
     this.setAttribute('aria-selected', 'false');
@@ -33,7 +33,6 @@ export class AwcTab extends HTMLElement {
   }
 
   set selected(value) {
-    // eslint-disable-next-line
     value = Boolean(value);
     if (value) {
       this.setAttribute('selected', '');

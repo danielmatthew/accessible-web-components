@@ -1,4 +1,3 @@
-
 let panelCounter = 0;
 
 export class AwcPanel extends HTMLElement {
@@ -6,7 +5,7 @@ export class AwcPanel extends HTMLElement {
     this.setAttribute('role', 'tabpanel');
 
     if (!this.id) {
-      this.id = `awc-panel-generated-${panelCounter += 1}`;
+      this.id = `awc-panel-generated-${(panelCounter += 1)}`;
     }
   }
 }

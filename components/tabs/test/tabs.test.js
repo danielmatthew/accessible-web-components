@@ -1,3 +1,4 @@
+/* eslint lit-a11y/role-has-required-aria-attrs: "off" -- the fallback roles are replaced on upgrade */
 import { fixture, html, expect, elementUpdated } from '@open-wc/testing';
 import '../awc-tabs.js';
 

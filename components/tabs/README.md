@@ -5,6 +5,7 @@
 Custom Elements to represent a [tablist](https://www.w3.org/TR/wai-aria/#tablist), [tab](https://www.w3.org/TR/wai-aria/#tab), and [tabpanel](https://www.w3.org/TR/wai-aria/#tabpanel).
 
 ## Demo
+
 https://v505e.csb.app/
 
 ## Operation
@@ -35,6 +36,7 @@ Tested in:
 - Win 10, Edge 18.17763, JAWS 2020.2006.12
 
 ### Firefox
+
 Firefox maps `tablist` to `pagetablist`, `tab` to `pagetab`, `tabpanel` to `propertypage`
 
 ## Usage
@@ -56,12 +58,12 @@ window.customElements.define('awc-panel', AwcPanel);
 
 ```html
 <awc-tabs>
-  <awc-tab role="heading" slot="tab" id="my-first-tab" >Tab 1</awc-tab>
+  <awc-tab role="heading" slot="tab" id="my-first-tab">Tab 1</awc-tab>
   <awc-panel role="region" slot="panel" id="my-first-panel">
     <h2>My first tab</h2>
     <p>Here is some text…</p>
     <ul>
-      <li>…and a list</p>
+      <li>…and a list</li>
     </ul>
 
     <button type="button">I am a focusable element within the tab</button>

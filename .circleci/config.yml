@@ -1,42 +1,26 @@
 version: 2.1
-orbs:
-  node: circleci/node@1.1.6
 jobs:
   build-and-test:
-    executor:
-      name: node/default
     docker:
-      - image: circleci/node:latest-browsers
-    resource_class: small
+      - image: cimg/node:26.15-browsers
+    resource_class: medium
     steps:
       - checkout
-      - node/with-cache:
-          steps:
-            - run: npm install
-            - run: npm test
-
-  release:
-    docker:
-      - image: circleci/node
-    resource_class: small
-    steps:
-      - checkout
-      - node/with-cache:
-          steps:
-            - add_ssh_keys:
-                fingerprints:
-                  - "3f:e5:64:94:a3:75:f7:c7:51:fe:7a:18:c4:a2:3c:8f"
-            - run: npx lerna bootstrap --hoist --ci
-            - run: npx lerna version --no-private --conventional-commits --create-release github --yes
+      - restore_cache:
+          keys:
+            - pnpm-{{ checksum "pnpm-lock.yaml" }}
+      - run: sudo npm install --global pnpm@12.31.0
+      - run: pnpm config set store-dir ~/.pnpm-store
+      - run: pnpm install --frozen-lockfile
+      - save_cache:
+          key: pnpm-{{ checksum "pnpm-lock.yaml" }}
+          paths:
+            - ~/.pnpm-store
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm lint
+      - run: pnpm test
 
 workflows:
-    build-and-test:
-      jobs:
-        - build-and-test
-        # - release:
-        #     filters:
-        #       branches:
-        #         only: main
-        #     requires:
-        #       - build-and-test
-
+  build-and-test:
+    jobs:
+      - build-and-test

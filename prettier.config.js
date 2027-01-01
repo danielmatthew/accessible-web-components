@@ -1,2 +1,5 @@
-/* eslint-disable import/no-extraneous-dependencies */
-module.exports = require('@open-wc/prettier-config');
+export default {
+  printWidth: 100,
+  singleQuote: true,
+  arrowParens: 'avoid',
+};

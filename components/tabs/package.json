@@ -5,11 +5,6 @@
   "type": "module",
   "main": "index.js",
   "module": "index.js",
-  "scripts": {
-    "start": "es-dev-server --app-index demo/index.html --node-resolve --watch --open --preserve-symlinks",
-    "test": "npx karma start ../../karma.conf.cjs",
-    "test:watch": "npx karma start ../../karma.conf.cjs --auto-watch=true --single-run=false"
-  },
   "keywords": [
     "web components",
     "lit-element",
@@ -21,15 +16,10 @@
     "lit-element": "^2.3.1",
     "lit-html": "^1.2.1"
   },
-  "devDependencies": {
-    "@open-wc/testing": "^2.0.0",
-    "@open-wc/testing-karma": "^3.0.0",
-    "deepmerge": "^3.2.0",
-    "es-dev-server": "^1.56.0"
-  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/danielmatthew/accessible-web-components.git"
+    "url": "git+https://github.com/danielmatthew/accessible-web-components.git",
+    "directory": "components/tabs"
   },
   "bugs": {
     "url": "https://github.com/danielmatthew/accessible-web-components/issues"

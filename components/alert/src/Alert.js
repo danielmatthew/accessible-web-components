@@ -6,6 +6,7 @@ export class AwcAlert extends LitElement {
       message: {
         type: String,
       },
+      // eslint-disable-next-line lit/no-native-attributes -- published API
       title: {
         type: String,
       },
