@@ -18,12 +18,20 @@ const panelForTab = tab => {
   return next?.matches('awc-panel') ? next : null;
 };
 
+/**
+ * Groups tabs with their panels, and shows one panel at a time.
+ *
+ * @slot tab - The `<awc-tab>` elements
+ * @slot panel - The `<awc-panel>` elements, each placed directly after its tab
+ */
 export class AwcTabs extends LitElement {
   static get properties() {
     return {
+      /** The accessible name for the group of tabs */
       label: {
         type: String,
       },
+      /** Stacks the tabs beside the panel, and adds the up and down arrow keys */
       vertical: {
         type: Boolean,
         reflect: true,

@@ -1,0 +1,48 @@
+{% extends "base.njk" %}
+{% from "api.njk" import elementApi %}
+
+{% block head %}
+    {% if component.exampleStyles %}<style>{{ component.exampleStyles | safe }}</style>{% endif %}
+    <script type="module" src="/assets/components/{{ component.name }}.js"></script>
+{% endblock %}
+
+{% block main %}
+<h1>{{ title }}</h1>
+<p class="lede">{{ summary }}</p>
+
+<ul class="meta">
+  <li>Version {{ component.version }}</li>
+  <li><a href="https://www.npmjs.com/package/{{ component.packageName }}">npm</a></li>
+  <li><a href="{{ repository }}/tree/main/{{ component.directory }}">Source</a></li>
+  {% if pattern %}<li><a href="{{ pattern }}">ARIA pattern</a></li>{% endif %}
+</ul>
+
+<h2 id="examples">Examples</h2>
+{% for example in examples %}
+{% set source = example.file | exampleSource(component) %}
+<section class="example">
+  <h3>{{ example.title }}</h3>
+  {% if example.description %}<p>{{ example.description }}</p>{% endif %}
+  <div class="example__preview">
+{{ source | safe }}
+  </div>
+{% highlight "html" %}{{ source | safe }}{% endhighlight %}
+</section>
+{% endfor %}
+
+{% if component.exampleStyles %}
+<h3>Example styles</h3>
+<p>The component leaves its appearance to you. These examples use the following CSS.</p>
+{% highlight "css" %}{{ component.exampleStyles | safe }}{% endhighlight %}
+{% endif %}
+
+<h2 id="install">Install</h2>
+{% highlight "bash" %}npm install {{ component.packageName }}{% endhighlight %}
+<p>Then define the {{ "elements" if component.elements.length > 1 else "element" }}:</p>
+{% highlight "js" %}import '{{ component.packageName }}/awc-{{ component.name }}.js';{% endhighlight %}
+
+<h2 id="api">API</h2>
+{% for element in component.elements %}{{ elementApi(element) }}{% endfor %}
+
+{{ content | safe }}
+{% endblock %}

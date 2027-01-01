@@ -1,0 +1,15 @@
+awc-tab {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+awc-tab[selected] {
+  border-color: currentcolor;
+  font-weight: bold;
+}
+
+awc-panel {
+  padding: 1.25rem;
+  background-color: #f2f5f4;
+}

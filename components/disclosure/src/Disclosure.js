@@ -1,9 +1,16 @@
 import { LitElement, html, css } from 'lit';
 
+/**
+ * A button that shows and hides a section of content.
+ *
+ * @slot content - The content to show and hide
+ */
 export class DisclosureMenu extends LitElement {
   static get properties() {
     return {
+      /** The button's text */
       label: { type: String },
+      /** Whether the content is showing */
       expanded: { type: Boolean, reflect: true },
     };
   }

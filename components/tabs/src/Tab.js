@@ -2,9 +2,15 @@ import { LitElement, html } from 'lit';
 
 let tabCounter = 0;
 
+/**
+ * A tab, which shows the panel directly after it when selected.
+ *
+ * @slot - The tab's label
+ */
 export class AwcTab extends LitElement {
   static get properties() {
     return {
+      /** Whether the tab is selected; the first tab is selected if none are */
       selected: { type: Boolean, reflect: true },
     };
   }
