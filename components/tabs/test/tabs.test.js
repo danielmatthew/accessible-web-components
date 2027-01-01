@@ -1,5 +1,6 @@
 /* eslint lit-a11y/role-has-required-aria-attrs: "off" -- the fallback roles are replaced on upgrade */
-import { fixture, html, expect, elementUpdated } from '@open-wc/testing';
+import { fixture, html, expect, elementUpdated, nextFrame } from '@open-wc/testing';
+import { sendKeys } from '@web/test-runner-commands';
 import '../awc-tabs.js';
 
 describe('awc-tabs', () => {
@@ -19,6 +20,7 @@ describe('awc-tabs', () => {
       <awc-tabs role="tablist" aria-labelledby="awc-tab-generated-1" aria-orientation="horizontal">
         <awc-tab
           aria-controls="awc-panel-generated-1"
+          aria-selected="true"
           id="awc-tab-generated-1"
           role="tab"
           selected=""
@@ -96,6 +98,91 @@ describe('awc-tabs', () => {
       await elementUpdated(el);
 
       expect(el.getAttribute('aria-orientation')).to.equal('vertical');
+    });
+  });
+
+  describe('selection', () => {
+    const tabsMarkup = vertical => html`
+      <awc-tabs ?vertical="${vertical}">
+        <awc-tab slot="tab">One</awc-tab>
+        <awc-panel slot="panel">First</awc-panel>
+        <awc-tab slot="tab">Two</awc-tab>
+        <awc-panel slot="panel">Second</awc-panel>
+        <awc-tab slot="tab">Three</awc-tab>
+        <awc-panel slot="panel">Third</awc-panel>
+      </awc-tabs>
+    `;
+
+    const expectSelected = async (el, index) => {
+      await nextFrame();
+
+      const tabs = [...el.querySelectorAll('awc-tab')];
+      const panels = [...el.querySelectorAll('awc-panel')];
+      const only = (on, off) => tabs.map((_, i) => (i === index ? on : off));
+
+      expect(tabs.map(tab => tab.selected)).to.deep.equal(only(true, false));
+      expect(tabs.map(tab => tab.getAttribute('aria-selected'))).to.deep.equal(
+        only('true', 'false'),
+      );
+      expect(tabs.map(tab => tab.getAttribute('tabindex'))).to.deep.equal(only('0', '-1'));
+      expect(panels.map(panel => panel.hidden)).to.deep.equal(only(false, true));
+    };
+
+    it('selects the first tab by default', async () => {
+      const el = await fixture(tabsMarkup(false));
+
+      await expectSelected(el, 0);
+    });
+
+    it('respects an initially selected tab', async () => {
+      const el = await fixture(html`
+        <awc-tabs>
+          <awc-tab slot="tab">One</awc-tab>
+          <awc-panel slot="panel">First</awc-panel>
+          <awc-tab slot="tab" selected>Two</awc-tab>
+          <awc-panel slot="panel">Second</awc-panel>
+        </awc-tabs>
+      `);
+
+      await expectSelected(el, 1);
+    });
+
+    it('selects and focuses a tab on click', async () => {
+      const el = await fixture(tabsMarkup(false));
+      const tab = el.querySelectorAll('awc-tab')[1];
+
+      tab.click();
+
+      await expectSelected(el, 1);
+      expect(document.activeElement).to.equal(tab);
+    });
+
+    [
+      { vertical: false, next: 'ArrowRight', previous: 'ArrowLeft' },
+      { vertical: true, next: 'ArrowDown', previous: 'ArrowUp' },
+    ].forEach(({ vertical, next, previous }) => {
+      it(`supports the keyboard when ${vertical ? 'vertical' : 'horizontal'}`, async () => {
+        const el = await fixture(tabsMarkup(vertical));
+        const tabs = el.querySelectorAll('awc-tab');
+
+        await nextFrame();
+        tabs[0].focus();
+
+        // Each key press in turn, with the tab it should land on
+        const steps = [
+          [next, 1],
+          ['End', 2],
+          [next, 0],
+          [previous, 2],
+          ['Home', 0],
+        ];
+
+        for (const [press, index] of steps) {
+          await sendKeys({ press });
+          await expectSelected(el, index);
+          expect(document.activeElement).to.equal(tabs[index]);
+        }
+      });
     });
   });
 });

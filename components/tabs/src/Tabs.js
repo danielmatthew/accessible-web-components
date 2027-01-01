@@ -1,4 +1,4 @@
-import { LitElement, html, css } from 'lit-element';
+import { LitElement, html, css } from 'lit';
 
 const KEYCODE = {
   DOWN: 40,
@@ -32,10 +32,6 @@ export class AwcTabs extends LitElement {
 
     this._tabSlot.addEventListener('slotchange', this._onSlotChange);
     this._panelSlot.addEventListener('slotchange', this._onSlotChange);
-  }
-
-  attributeChangedCallback(name, oldVal, newVal) {
-    super.attributeChangedCallback(name, oldVal, newVal);
   }
 
   static get styles() {

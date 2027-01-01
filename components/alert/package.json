@@ -4,17 +4,25 @@
   "description": "An accessible alert web component",
   "type": "module",
   "main": "index.js",
-  "module": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./awc-alert.js": "./awc-alert.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "awc-alert.js",
+    "src"
+  ],
   "keywords": [
     "web components",
-    "lit-element",
+    "lit",
     "accessibility"
   ],
   "author": "Dan Matthew",
   "license": "ISC",
   "dependencies": {
-    "lit-element": "^2.3.1",
-    "lit-html": "^1.2.1"
+    "lit": "^3.3.3"
   },
   "repository": {
     "type": "git",

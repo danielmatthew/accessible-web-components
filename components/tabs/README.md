@@ -41,7 +41,7 @@ Firefox maps `tablist` to `pagetablist`, `tab` to `pagetab`, `tabpanel` to `prop
 
 ## Usage
 
-You'll want to use a polyfill to help older browsers figure out what to do, and with the source being supplied as an ES Module, there's no IE 11 support.
+The package is supplied as ES modules and works in current browsers without polyfills.
 
 ### JavaScript
 
