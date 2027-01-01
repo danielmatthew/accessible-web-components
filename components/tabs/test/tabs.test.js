@@ -142,6 +142,61 @@ describe('awc-tabs', () => {
       await expectSelected(el, 0);
     });
 
+    it('selects a tab when an element inside it is clicked', async () => {
+      const el = await fixture(tabsMarkup(false));
+      const tab = el.querySelectorAll('awc-tab')[1];
+      tab.innerHTML = '<span><b>Two</b></span>';
+
+      tab.querySelector('b').click();
+
+      await expectSelected(el, 1);
+      expect(hasFocus(tab)).to.equal(true);
+    });
+
+    it('selects the first tab when the selected one is removed', async () => {
+      const el = await fixture(tabsMarkup(false));
+      const tab = el.querySelectorAll('awc-tab')[1];
+      tab.click();
+      await expectSelected(el, 1);
+
+      tab.nextElementSibling.remove();
+      tab.remove();
+
+      await expectSelected(el, 0);
+    });
+
+    it('recovers after every tab is removed', async () => {
+      const el = await fixture(tabsMarkup(false));
+
+      el.replaceChildren();
+      await nextFrame();
+
+      el.innerHTML = '<awc-tab slot="tab">New</awc-tab><awc-panel slot="panel">New</awc-panel>';
+      await expectSelected(el, 0);
+    });
+
+    it('allows a tab without a panel', async () => {
+      const el = await fixture(html`
+        <awc-tabs>
+          <awc-tab slot="tab">One</awc-tab>
+          <awc-panel slot="panel">First</awc-panel>
+          <awc-tab slot="tab">Two</awc-tab>
+        </awc-tabs>
+      `);
+      const [first, second] = el.querySelectorAll('awc-tab');
+      const panel = el.querySelector('awc-panel');
+      await nextFrame();
+
+      expect(first.selected).to.equal(true);
+      expect(panel.hidden).to.equal(false);
+      expect(second.hasAttribute('aria-controls')).to.equal(false);
+
+      second.click();
+
+      expect(second.selected).to.equal(true);
+      expect(panel.hidden).to.equal(true);
+    });
+
     it('leaves focus alone until the user interacts', async () => {
       const input = await fixture(html`<input aria-label="Name" />`);
       input.focus();
@@ -207,6 +262,41 @@ describe('awc-tabs', () => {
           expect(hasFocus(tabs[index])).to.equal(true);
         }
       });
+    });
+  });
+
+  describe('layout', () => {
+    const rects = async vertical => {
+      const el = await fixture(html`
+        <awc-tabs ?vertical="${vertical}">
+          <awc-tab slot="tab">One</awc-tab>
+          <awc-panel slot="panel">First</awc-panel>
+          <awc-tab slot="tab">Two</awc-tab>
+          <awc-panel slot="panel">Second</awc-panel>
+        </awc-tabs>
+      `);
+      await nextFrame();
+
+      return [...el.querySelectorAll('awc-tab, awc-panel:not([hidden])')]
+        .sort((a, b) => a.localName.localeCompare(b.localName))
+        .map(node => node.getBoundingClientRect());
+    };
+
+    it('places tabs in a row above the panel by default', async () => {
+      const [panel, one, two] = await rects(false);
+
+      expect(two.top).to.equal(one.top);
+      expect(two.left).to.be.at.least(one.right);
+      expect(panel.top).to.be.at.least(one.bottom);
+    });
+
+    it('stacks tabs beside the panel when vertical', async () => {
+      const [panel, one, two] = await rects(true);
+
+      expect(two.left).to.equal(one.left);
+      expect(two.top).to.be.at.least(one.bottom);
+      expect(panel.top).to.equal(one.top);
+      expect(panel.left).to.be.at.least(one.right);
     });
   });
 });

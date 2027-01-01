@@ -21,7 +21,7 @@ By default, the `tablist` has `aria-orientation="horizontal"` applied.
 - Home: first
 - End: last
 
-When the `vertical` attribute is set on `<awc-tabs>`, the following keyboard controls are also supported:
+When the `vertical` attribute is set on `<awc-tabs>`, the tabs are stacked beside the panel and the following keyboard controls are also supported:
 
 - Up: move to previous tab
 - Down: move to next tab
