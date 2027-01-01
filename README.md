@@ -1,6 +1,6 @@
 # accessible-web-components
 
-[![danielmatthew](https://circleci.com/gh/danielmatthew/accessible-web-components.svg?style=svg)](https://circleci.com/gh/danielmatthew/accessible-web-components)
+[![CI](https://github.com/danielmatthew/accessible-web-components/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/danielmatthew/accessible-web-components/actions/workflows/ci.yml)
 
 ---
 
