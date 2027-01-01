@@ -195,7 +195,6 @@ export class AwcTabs extends LitElement {
 
     selectedTab.selected = true;
     newPanel.hidden = false;
-    selectedTab.focus();
   }
 
   _onKeyDown(event) {
@@ -257,6 +256,7 @@ export class AwcTabs extends LitElement {
 
     event.preventDefault();
     this._selectTab(newTab);
+    newTab.focus();
   }
 
   _onClick(event) {
@@ -265,5 +265,6 @@ export class AwcTabs extends LitElement {
     }
 
     this._selectTab(event.target);
+    event.target.focus();
   }
 }

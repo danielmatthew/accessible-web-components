@@ -4,6 +4,8 @@ import { sendKeys } from '@web/test-runner-commands';
 import '../awc-tabs.js';
 
 describe('awc-tabs', () => {
+  // Compared here because a failed assertion on DOM elements hangs while chai prints them
+  const hasFocus = el => document.activeElement === el;
   const tablist = el => el.shadowRoot.querySelector('[role="tablist"]');
 
   const markup = html`
@@ -140,6 +142,22 @@ describe('awc-tabs', () => {
       await expectSelected(el, 0);
     });
 
+    it('leaves focus alone until the user interacts', async () => {
+      const input = await fixture(html`<input aria-label="Name" />`);
+      input.focus();
+
+      const el = await fixture(tabsMarkup(false));
+      await expectSelected(el, 0);
+      expect(hasFocus(input)).to.equal(true);
+
+      el.insertAdjacentHTML(
+        'beforeend',
+        '<awc-tab slot="tab">Four</awc-tab><awc-panel slot="panel">Fourth</awc-panel>',
+      );
+      await expectSelected(el, 0);
+      expect(hasFocus(input)).to.equal(true);
+    });
+
     it('respects an initially selected tab', async () => {
       const el = await fixture(html`
         <awc-tabs>
@@ -160,7 +178,7 @@ describe('awc-tabs', () => {
       tab.click();
 
       await expectSelected(el, 1);
-      expect(document.activeElement).to.equal(tab);
+      expect(hasFocus(tab)).to.equal(true);
     });
 
     [
@@ -186,7 +204,7 @@ describe('awc-tabs', () => {
         for (const [press, index] of steps) {
           await sendKeys({ press });
           await expectSelected(el, index);
-          expect(document.activeElement).to.equal(tabs[index]);
+          expect(hasFocus(tabs[index])).to.equal(true);
         }
       });
     });
