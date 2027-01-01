@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.0.0
+
+### Major Changes
+
+- ac6b43f: Move `role="tablist"` and `aria-orientation` from `<awc-tabs>` to an element inside it that wraps only the tabs, so panels are no longer children of the tablist. `<awc-tabs>` no longer sets `aria-labelledby` on itself; use the new `label` attribute to name the tablist.
+
+### Minor Changes
+
+- ac6b43f: Upgrade from `lit-element` 2 to `lit` 3, and add an `exports` map. Only `index.js` and the `awc-*.js` element definitions can now be imported.
+- ac6b43f: Fix vertical layout, nested clicks and missing panels:
+  
+  - Stack the tabs beside the panel when `vertical` is set, to match how they're announced and the arrow keys that work.
+  - Select a tab when an element inside it, such as an icon, is clicked.
+  - Stop throwing an error when every tab is removed or a tab has no panel.
+
+### Patch Changes
+
+- ac6b43f: Stop taking focus when the page loads or tabs are added. Focus now moves only after a click or key press.
+
 ## 0.3.0 (2020-08-29)
 
 * feat: add disclosure widget (#26) ([b16b449](https://github.com/danielmatthew/accessible-web-components/commit/b16b449)), closes [#26](https://github.com/danielmatthew/accessible-web-components/issues/26)

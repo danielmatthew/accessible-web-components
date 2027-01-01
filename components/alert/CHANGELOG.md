@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.0
+
+### Major Changes
+
+- ac6b43f: Upgrade from `lit-element` 2 to `lit` 3, and add an `exports` map. Only `index.js` and the `awc-*.js` element definitions can now be imported.
+
 ## 1.0.0-rc.1 (2020-08-23)
 
 * feat(alert): publish alert (#25) ([58cedac](https://github.com/danielmatthew/accessible-web-components/commit/58cedac)), closes [#25](https://github.com/danielmatthew/accessible-web-components/issues/25)

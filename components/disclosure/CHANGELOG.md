@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.0.0
+
+### Minor Changes
+
+- ac6b43f: Add an `expanded` property and attribute, and remove unused menu methods that never worked.
+- ac6b43f: Upgrade from `lit-element` 2 to `lit` 3, and add an `exports` map. Only `index.js` and the `awc-*.js` element definitions can now be imported.
+
+### Patch Changes
+
+- ac6b43f: Point the button's `aria-controls` at an element inside the component, so the reference resolves. The component no longer changes the `id` of your slotted content.
+- ac6b43f: Rename the package from `@accessible-web-components/dropdown` to `@accessible-web-components/disclosure`. The `awc-disclosure` element is unchanged.
+
 ## 1.0.0-rc.2 (2020-08-29)
 
 * feat: add disclosure widget (#26) ([b16b449](https://github.com/danielmatthew/accessible-web-components/commit/b16b449)), closes [#26](https://github.com/danielmatthew/accessible-web-components/issues/26)
