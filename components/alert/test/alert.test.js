@@ -33,6 +33,6 @@ describe('awc-alert', () => {
 
     await elementUpdated(el);
 
-    expect(el).to.be.accessible();
+    await expect(el).to.be.accessible();
   });
 });

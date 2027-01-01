@@ -1,13 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
   <head>
-    <meta charset="utf-8"/>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta charset="utf-8" />
     <title>Tabs | Accessible Web Components</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-
-    <!-- Optional polyfill for older browsers… -->
-    <script src="https://unpkg.com/@webcomponents/webcomponentsjs@2.4.4/webcomponents-loader.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Script imports and defines custom elements -->
     <script type="module" src="../awc-tabs.js"></script>
@@ -45,27 +41,27 @@
 
       <section>
         <h2>Example</h2>
-        <awc-tabs vertical>
+        <awc-tabs label="Example tabs" vertical>
           <awc-tab role="heading" slot="tab">Tab 1</awc-tab>
           <awc-panel role="region" slot="panel">
             <h3>My first tab</h3>
             <p>Here is some text…</p>
             <ul>
-              <li>…and a list</p>
+              <li>…and a list</li>
             </ul>
 
             <button type="button">I am a focusable element within the tab</button>
           </awc-panel>
-        <awc-tab role="heading" slot="tab">Tab 2</awc-tab>
-        <awc-panel role="region" slot="panel">Content 2</awc-panel>
-        <awc-tab role="heading" slot="tab">Tab 3</awc-tab>
-        <awc-panel role="region" slot="panel">Content 3</awc-panel>
-        <awc-tab role="heading" slot="tab">Tab 4</awc-tab>
-        <awc-panel role="region" slot="panel">Content 4</awc-panel>
-      </awc-tabs>
+          <awc-tab role="heading" slot="tab">Tab 2</awc-tab>
+          <awc-panel role="region" slot="panel">Content 2</awc-panel>
+          <awc-tab role="heading" slot="tab">Tab 3</awc-tab>
+          <awc-panel role="region" slot="panel">Content 3</awc-panel>
+          <awc-tab role="heading" slot="tab">Tab 4</awc-tab>
+          <awc-panel role="region" slot="panel">Content 4</awc-panel>
+        </awc-tabs>
 
-      <button>I am a focusable element outside the tab</button>
-    </section>
-  </main>
-</body>
+        <button>I am a focusable element outside the tab</button>
+      </section>
+    </main>
+  </body>
 </html>

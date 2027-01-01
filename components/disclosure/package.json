@@ -1,36 +1,34 @@
 {
-  "name": "@accessible-web-components/dropdown",
+  "name": "@accessible-web-components/disclosure",
   "version": "1.0.0-rc.2",
   "description": "An accessible disclosure widget web component",
   "type": "module",
   "main": "index.js",
-  "module": "index.js",
-  "scripts": {
-    "start": "es-dev-server --app-index demo/index.html --node-resolve --watch --open --preserve-symlinks",
-    "test": "karma start",
-    "test:watch": "karma start --auto-watch=true --single-run=false"
+  "exports": {
+    ".": "./index.js",
+    "./awc-disclosure.js": "./awc-disclosure.js",
+    "./package.json": "./package.json"
   },
+  "files": [
+    "index.js",
+    "awc-disclosure.js",
+    "src"
+  ],
   "keywords": [
     "web components",
-    "lit-element",
+    "lit",
     "accessibility",
-    "dropdown"
+    "disclosure"
   ],
   "author": "Dan Matthew",
   "license": "MIT",
   "dependencies": {
-    "lit-element": "^2.3.1",
-    "lit-html": "^1.2.1"
-  },
-  "devDependencies": {
-    "@open-wc/testing": "^2.0.0",
-    "@open-wc/testing-karma": "^3.0.0",
-    "deepmerge": "^3.2.0",
-    "es-dev-server": "^1.56.0"
+    "lit": "^3.3.3"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/danielmatthew/accessible-web-components.git"
+    "url": "git+https://github.com/danielmatthew/accessible-web-components.git",
+    "directory": "components/disclosure"
   },
   "bugs": {
     "url": "https://github.com/danielmatthew/accessible-web-components/issues"

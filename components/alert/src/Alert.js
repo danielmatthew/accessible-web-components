@@ -1,4 +1,4 @@
-import { html, LitElement, css } from 'lit-element';
+import { html, LitElement, css } from 'lit';
 
 export class AwcAlert extends LitElement {
   static get properties() {
@@ -6,6 +6,7 @@ export class AwcAlert extends LitElement {
       message: {
         type: String,
       },
+      // eslint-disable-next-line lit/no-native-attributes -- published API
       title: {
         type: String,
       },

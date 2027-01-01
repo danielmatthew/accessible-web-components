@@ -1,12 +1,32 @@
+import { LitElement, html, css } from 'lit';
 
 let panelCounter = 0;
 
-export class AwcPanel extends HTMLElement {
+export class AwcPanel extends LitElement {
+  static get styles() {
+    return css`
+      :host {
+        display: block;
+      }
+
+      :host([hidden]) {
+        display: none;
+      }
+    `;
+  }
+
   connectedCallback() {
+    super.connectedCallback();
+
     this.setAttribute('role', 'tabpanel');
 
     if (!this.id) {
-      this.id = `awc-panel-generated-${panelCounter += 1}`;
+      panelCounter += 1;
+      this.id = `awc-panel-generated-${panelCounter}`;
     }
+  }
+
+  render() {
+    return html`<slot></slot>`;
   }
 }

@@ -1,4 +1,4 @@
-import { LitElement, html, css } from 'lit-element';
+import { LitElement, html, css, nothing } from 'lit';
 
 const KEYCODE = {
   DOWN: 40,
@@ -9,11 +9,24 @@ const KEYCODE = {
   END: 35,
 };
 
+/**
+ * @param { HTMLElement } tab
+ * @returns { HTMLElement | null } The panel directly after the tab, if there is one
+ */
+const panelForTab = tab => {
+  const next = tab.nextElementSibling;
+  return next?.matches('awc-panel') ? next : null;
+};
+
 export class AwcTabs extends LitElement {
   static get properties() {
     return {
+      label: {
+        type: String,
+      },
       vertical: {
         type: Boolean,
+        reflect: true,
       },
     };
   }
@@ -34,10 +47,6 @@ export class AwcTabs extends LitElement {
     this._panelSlot.addEventListener('slotchange', this._onSlotChange);
   }
 
-  attributeChangedCallback(name, oldVal, newVal) {
-    super.attributeChangedCallback(name, oldVal, newVal);
-  }
-
   static get styles() {
     return css`
       :host {
@@ -45,15 +54,41 @@ export class AwcTabs extends LitElement {
         flex-wrap: wrap;
       }
 
+      [role='tablist'] {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
       ::slotted(awc-panel) {
         flex-basis: 100%;
+      }
+
+      :host([vertical]) {
+        flex-wrap: nowrap;
+      }
+
+      :host([vertical]) [role='tablist'] {
+        flex-direction: column;
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+      }
+
+      :host([vertical]) ::slotted(awc-panel) {
+        flex: 1;
+        min-width: 0;
       }
     `;
   }
 
   render() {
     return html`
-      <slot name="tab"></slot>
+      <div
+        role="tablist"
+        aria-label="${this.label || nothing}"
+        aria-orientation="${this.vertical ? 'vertical' : 'horizontal'}"
+      >
+        <slot name="tab"></slot>
+      </div>
       <slot name="panel"></slot>
     `;
   }
@@ -66,16 +101,6 @@ export class AwcTabs extends LitElement {
 
     this.addEventListener('keydown', this._onKeyDown);
     this.addEventListener('click', this._onClick);
-
-    if (!this.hasAttribute('role')) {
-      this.setAttribute('role', 'tablist');
-    }
-
-    if (this.vertical) {
-      this.setAttribute('aria-orientation', 'vertical');
-    } else {
-      this.setAttribute('aria-orientation', 'horizontal');
-    }
   }
 
   /**
@@ -99,9 +124,10 @@ export class AwcTabs extends LitElement {
     const tabs = this._allTabs();
 
     tabs.forEach(tab => {
-      const panel = tab.nextElementSibling;
+      const panel = panelForTab(tab);
 
-      if (panel.tagName.toLowerCase() !== 'awc-panel') {
+      if (!panel) {
+        tab.removeAttribute('aria-controls');
         return;
       }
 
@@ -109,8 +135,12 @@ export class AwcTabs extends LitElement {
       panel.setAttribute('aria-labelledby', tab.id);
     });
 
-    const selectedTab = tabs.find(tab => tab.selected) || tabs[0];
-    this._selectTab(selectedTab);
+    if (tabs.length === 0) {
+      this.reset();
+      return;
+    }
+
+    this._selectTab(tabs.find(tab => tab.selected) || tabs[0]);
   }
 
   /**
@@ -125,15 +155,6 @@ export class AwcTabs extends LitElement {
    */
   _allTabs() {
     return Array.from(this.querySelectorAll('awc-tab'));
-  }
-
-  /**
-   * @param {*} tab
-   * @returns { HTMLElement } Panel element controlled by the tab
-   */
-  _panelForTab(tab) {
-    const panelId = tab.getAttribute('aria-controls');
-    return this.querySelector(`#${panelId}`);
   }
 
   _prevTab() {
@@ -187,17 +208,13 @@ export class AwcTabs extends LitElement {
 
     this.reset();
 
-    const newPanel = this._panelForTab(selectedTab);
-
-    if (!newPanel) {
-      throw new Error(`No panel with id ${selectedTab.id}`);
-    }
-
     selectedTab.selected = true;
-    newPanel.hidden = false;
-    selectedTab.focus();
 
-    this.setAttribute('aria-labelledby', selectedTab.id);
+    const newPanel = panelForTab(selectedTab);
+
+    if (newPanel) {
+      newPanel.hidden = false;
+    }
   }
 
   _onKeyDown(event) {
@@ -259,13 +276,18 @@ export class AwcTabs extends LitElement {
 
     event.preventDefault();
     this._selectTab(newTab);
+    newTab.focus();
   }
 
   _onClick(event) {
-    if (event.target.getAttribute('role') !== 'tab') {
+    // The click may land on an element inside the tab, such as an icon
+    const tab = event.target.closest('awc-tab');
+
+    if (!tab) {
       return;
     }
 
-    this._selectTab(event.target);
+    this._selectTab(tab);
+    tab.focus();
   }
 }

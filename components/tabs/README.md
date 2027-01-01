@@ -5,13 +5,15 @@
 Custom Elements to represent a [tablist](https://www.w3.org/TR/wai-aria/#tablist), [tab](https://www.w3.org/TR/wai-aria/#tab), and [tabpanel](https://www.w3.org/TR/wai-aria/#tabpanel).
 
 ## Demo
+
 https://v505e.csb.app/
 
 ## Operation
 
 By default, the `tablist` has `aria-orientation="horizontal"` applied.
 
-- `tablist` and the visible `tabpanel` are labelled by the active tab
+- Each `tabpanel` is labelled by its tab
+- Set `label` on `<awc-tabs>` to give the `tablist` an accessible name
 - Focus is applied on active tab element (`tabindex="-1"`)
 - Left: move to previous tab
 - Right: move to next tab
@@ -19,7 +21,7 @@ By default, the `tablist` has `aria-orientation="horizontal"` applied.
 - Home: first
 - End: last
 
-When `aria-orientation="vertical"` is set, the following keyboard controls are also supported:
+When the `vertical` attribute is set on `<awc-tabs>`, the tabs are stacked beside the panel and the following keyboard controls are also supported:
 
 - Up: move to previous tab
 - Down: move to next tab
@@ -35,11 +37,12 @@ Tested in:
 - Win 10, Edge 18.17763, JAWS 2020.2006.12
 
 ### Firefox
+
 Firefox maps `tablist` to `pagetablist`, `tab` to `pagetab`, `tabpanel` to `propertypage`
 
 ## Usage
 
-You'll want to use a polyfill to help older browsers figure out what to do, and with the source being supplied as an ES Module, there's no IE 11 support.
+The package is supplied as ES modules and works in current browsers without polyfills.
 
 ### JavaScript
 
@@ -55,13 +58,13 @@ window.customElements.define('awc-panel', AwcPanel);
 ### HTML
 
 ```html
-<awc-tabs>
-  <awc-tab role="heading" slot="tab" id="my-first-tab" >Tab 1</awc-tab>
+<awc-tabs label="Example tabs">
+  <awc-tab role="heading" slot="tab" id="my-first-tab">Tab 1</awc-tab>
   <awc-panel role="region" slot="panel" id="my-first-panel">
     <h2>My first tab</h2>
     <p>Here is some text…</p>
     <ul>
-      <li>…and a list</p>
+      <li>…and a list</li>
     </ul>
 
     <button type="button">I am a focusable element within the tab</button>

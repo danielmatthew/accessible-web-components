@@ -4,33 +4,30 @@
   "description": "An accessible alert web component",
   "type": "module",
   "main": "index.js",
-  "module": "index.js",
-  "scripts": {
-    "start": "es-dev-server --app-index demo/index.html --node-resolve --watch --open --preserve-symlinks",
-    "test": "karma start --coverage",
-    "test:watch": "karma start --auto-watch=true --single-run=false"
+  "exports": {
+    ".": "./index.js",
+    "./awc-alert.js": "./awc-alert.js",
+    "./package.json": "./package.json"
   },
+  "files": [
+    "index.js",
+    "awc-alert.js",
+    "src"
+  ],
   "keywords": [
     "web components",
-    "lit-element",
+    "lit",
     "accessibility"
   ],
   "author": "Dan Matthew",
   "license": "ISC",
   "dependencies": {
-    "lit-element": "^2.3.1",
-    "lit-html": "^1.2.1"
-  },
-  "devDependencies": {
-    "@open-wc/testing": "^2.0.0",
-    "@open-wc/testing-karma": "^3.0.0",
-    "es-dev-server": "^1.56.0",
-    "semantic-release": "^17.1.1",
-    "deepmerge": "^3.2.0"
+    "lit": "^3.3.3"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/danielmatthew/accessible-web-components.git"
+    "url": "git+https://github.com/danielmatthew/accessible-web-components.git",
+    "directory": "components/alert"
   },
   "bugs": {
     "url": "https://github.com/danielmatthew/accessible-web-components/issues"

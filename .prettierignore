@@ -1,4 +1,5 @@
 coverage/
 node_modules/
-_site/
 dist/
+pnpm-lock.yaml
+CHANGELOG.md
